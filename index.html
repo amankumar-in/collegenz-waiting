@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegenZ - Where learning hits the chain</title>
+    <meta name="description" content="Layer 2 for credentials, funding, rewards, and the rest of what education actually runs on. EVM execution, low fees, tuned for the small events most chains ignore.">
+    <meta name="author" content="CollegenZ Team">
+    <meta name="keywords" content="blockchain, education, layer 2, EVM, credentials, scholarships, crypto, web3, CollegenZ">
+    <meta name="theme-color" content="#050505">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://collegenz.com/">
+    <meta property="og:title" content="CollegenZ - Where learning hits the chain">
+    <meta property="og:description" content="Layer 2 for credentials, funding, rewards, and the rest of what education actually runs on. EVM execution, low fees, tuned for the small events most chains ignore.">
+    <meta property="og:image" content="https://collegenz.com/meta-image.jpg">
+    <meta property="og:site_name" content="CollegenZ">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://collegenz.com/">
+    <meta property="twitter:title" content="CollegenZ - Where learning hits the chain">
+    <meta property="twitter:description" content="Layer 2 for credentials, funding, rewards, and the rest of what education actually runs on. EVM execution, low fees, tuned for the small events most chains ignore.">
+    <meta property="twitter:image" content="https://collegenz.com/meta-image.jpg">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations */
+        @keyframes animationIn {
+            0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+        }
+        
+        /* Flashlight Effect */
+        .flashlight-card { background: rgba(255, 255, 255, 0.01); }
+        .flashlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0px;
+            background: radial-gradient(
+                800px circle at var(--mouse-x) var(--mouse-y),
+                rgba(255, 255, 255, 0.08),
+                transparent 40%
+            );
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .flashlight-card:hover::before { opacity: 1; }
+    </style>
+    <script>
+        // Configure Tailwind to include our custom 3D transform utilities
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            },
+            plugins: [
+                function({ addUtilities }) {
+                    const rotateXUtilities = {};
+                    const rotateYUtilities = {};
+                    const rotateZUtilities = {};
+                    const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+                    
+                    // Generate rotate-x utilities
+                    rotateValues.forEach((value) => {
+                        rotateXUtilities[`.rotate-x-${value}`] = {
+                            '--tw-rotate-x': `${value}deg`,
+                            transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`
+                        };
+                        if (value !== 0) {
+                            rotateXUtilities[`.-rotate-x-${value}`] = {
+                                '--tw-rotate-x': `-${value}deg`,
+                                transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`
+                            };
+                        }
+                    });
+
+                    // Generate rotate-y utilities
+                    rotateValues.forEach((value) => {
+                        rotateYUtilities[`.rotate-y-${value}`] = {
+                            '--tw-rotate-y': `${value}deg`,
+                            transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`
+                        };
+                        if (value !== 0) {
+                            rotateYUtilities[`.-rotate-y-${value}`] = {
+                                '--tw-rotate-y': `-${value}deg`,
+                                transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`
+                            };
+                        }
+                    });
+
+                    // Generate rotate-z utilities
+                    rotateValues.forEach((value) => {
+                        rotateZUtilities[`.rotate-z-${value}`] = {
+                            '--tw-rotate-z': `${value}deg`,
+                            transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`
+                        };
+                        if (value !== 0) {
+                            rotateZUtilities[`.-rotate-z-${value}`] = {
+                                '--tw-rotate-z': `-${value}deg`,
+                                transform: `translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0)) rotateX(var(--tw-rotate-x, 0)) rotateY(var(--tw-rotate-y, 0)) rotateZ(var(--tw-rotate-z, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1))`
+                            };
+                        }
+                    });
+
+                    // Perspective utilities
+                    const perspectiveUtilities = {
+                        ".perspective-none": { perspective: "none" },
+                        ".perspective-dramatic": { perspective: "100px" },
+                        ".perspective-near": { perspective: "300px" },
+                        ".perspective-normal": { perspective: "500px" },
+                        ".perspective-midrange": { perspective: "800px" },
+                        ".perspective-distant": { perspective: "1200px" },
+                    };
+
+                    // Transform style utilities
+                    const transformStyleUtilities = {
+                        ".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+                        ".transform-style-flat": { "transform-style": "flat" },
+                    };
+
+                    addUtilities({
+                        ...rotateXUtilities,
+                        ...rotateYUtilities,
+                        ...rotateZUtilities,
+                        ...perspectiveUtilities,
+                        ...transformStyleUtilities,
+                    });
+                }
+            ]
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Base Setup */
+:root {
+--bg-deep: #050505;
+}
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--bg-deep);
+color: #e5e5e5;
+scrollbar-width: none;
+-ms-overflow-style: none;
+min-height: 100vh;
+overflow-x: hidden;
+}
+body::-webkit-scrollbar {
+display: none;
+}
+html {
+scroll-behavior: smooth;
+}
+/* Animations */
+@keyframes animationIn {
+0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+@keyframes marquee {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+@keyframes shimmer {
+from { transform: translateX(-100%) skewX(-15deg); }
+to { transform: translateX(200%) skewX(-15deg); }
+}
+@keyframes textSlide {
+0% { transform: translateY(110%); opacity: 0; }
+100% { transform: translateY(0); opacity: 1; }
+}
+.text-clip-anim span {
+display: inline-block;
+animation: textSlide 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+opacity: 0;
+}
+/* Flashlight Effect */
+.flashlight-card { background: rgba(255, 255, 255, 0.01); }
+.flashlight-card::before {
+content: "";
+position: absolute;
+inset: 0px;
+background: radial-gradient(
+800px circle at var(--mouse-x) var(--mouse-y),
+rgba(255, 255, 255, 0.08),
+transparent 40%
+);
+opacity: 0;
+transition: opacity 0.5s;
+pointer-events: none;
+z-index: 2;
+}
+.flashlight-card:hover::before { opacity: 1; }
+/* Utility */
+.glass-panel {
+background: rgba(23, 23, 23, 0.6);
+backdrop-filter: blur(20px);
+}
+</style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><style id="border-gradient-shared-style">
+[style*="--border-gradient"]::before {
+content: "";
+position: absolute;
+inset: 0;
+padding: 1px;
+border-radius: var(--border-radius-before, inherit);
+-webkit-mask: linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+background: var(--border-gradient);
+pointer-events: none;
+}</style>  <style>
+/* 3D Transform utilities */
+</style>
+<script>
+// Configure Tailwind to include our custom 3D transform utilities
+tailwind.config = {
+theme: {
+extend: {
+// Add any custom theme extensions here if needed
+}
+},
+plugins: [
+function({ addUtilities }) {
+const rotateXUtilities = {};
+const rotateYUtilities = {};
+const rotateZUtilities = {};
+const rotateValues = [0, 5, 10, 15, 20, 30, 45, 75];
+// Generate rotate-x utilities
+rotateValues.forEach((value) => {
+rotateXUtilities[`.rotate-x-${value}`] = {
+'--tw-rotate-x': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateXUtilities[`.-rotate-x-${value}`] = {
+'--tw-rotate-x': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-y utilities
+rotateValues.forEach((value) => {
+rotateYUtilities[`.rotate-y-${value}`] = {
+'--tw-rotate-y': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateYUtilities[`.-rotate-y-${value}`] = {
+'--tw-rotate-y': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Generate rotate-z utilities
+rotateValues.forEach((value) => {
+rotateZUtilities[`.rotate-z-${value}`] = {
+'--tw-rotate-z': `${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+if (value !== 0) {
+rotateZUtilities[`.-rotate-z-${value}`] = {
+'--tw-rotate-z': `-${value}deg`,
+transform: `
+translate3d(var(--tw-translate-x, 0), var(--tw-translate-y, 0), var(--tw-translate-z, 0))
+rotateX(var(--tw-rotate-x, 0))
+rotateY(var(--tw-rotate-y, 0))
+rotateZ(var(--tw-rotate-z, 0))
+skewX(var(--tw-skew-x, 0))
+skewY(var(--tw-skew-y, 0))
+scaleX(var(--tw-scale-x, 1))
+scaleY(var(--tw-scale-y, 1))
+`.replace(/\\s+/g, ' ').trim(),
+};
+}
+});
+// Perspective utilities
+const perspectiveUtilities = {
+".perspective-none": { perspective: "none" },
+".perspective-dramatic": { perspective: "100px" },
+".perspective-near": { perspective: "300px" },
+".perspective-normal": { perspective: "500px" },
+".perspective-midrange": { perspective: "800px" },
+".perspective-distant": { perspective: "1200px" },
+};
+// Transform style utilities
+const transformStyleUtilities = {
+".transform-style-preserve-3d": { "transform-style": "preserve-3d" },
+".transform-style-flat": { "transform-style": "flat" },
+};
+addUtilities({
+...rotateXUtilities,
+...rotateYUtilities,
+...rotateZUtilities,
+...perspectiveUtilities,
+...transformStyleUtilities,
+});
+}
+]
+};
+</script>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-orange-500 selection:text-white text-white bg-zinc-950">
+
+    <!-- Background (component) added by Aura -->
+    <div class="aura-background-component top-0 w-full -z-10 absolute hue-rotate-180 h-[900px]" data-alpha-mask="80" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+        <div class="aura-background-component top-0 w-full -z-10 absolute h-full">
+            <div data-us-project="NMlvqnkICwYYJ6lYb064" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+            <script type="text/javascript">
+                !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+            </script>
+        </div>
+    </div>
+
+
+
+
+    <!-- Background Gradients -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-indigo-600/20 blur-[120px] opacity-40"></div>
+        <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/10 blur-[100px] opacity-30"></div>
+        <!-- Grid Pattern Overlay -->
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-soft-light"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-50 max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+        <div class="flex items-center gap-12">
+            <a href="mailto:access@collegenz.com" class="group flex items-center gap-3">
+                <img src="collegen-icon-transparent-bg.svg" class="w-8 h-8 group-hover:scale-110 transition-transform duration-300" alt="CollegenZ Logo">
+                <span class="text-2xl font-bold tracking-tight bg-gradient-to-r from-orange-400 to-orange-600 text-transparent bg-clip-text font-display">
+                    CollegenZ
+                </span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+                <a href="#" class="hover:text-white transition-colors">Developer Docs Coming Soon</a>
+                
+            </div>
+        </div>
+        <div class="flex items-center gap-6 text-sm font-medium">
+            
+            <a href="mailto:access@collegenz.com" class="relative group">
+                <span class="absolute -bottom-1 left-0 w-full h-[2px] bg-orange-500 scale-x-100 group-hover:scale-x-110 transition-transform"></span>
+                Get Access
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="z-10 max-w-7xl mr-auto ml-auto pt-12 pr-6 pb-32 pl-6 relative">
+        <div class="grid lg:grid-cols-2 gap-12 gap-x-12 gap-y-12 items-center">
+            <!-- Hero Text -->
+            <div class="space-y-8 relative">
+                <!-- Decorative stars -->
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="solar:stars-minimalistic-bold-duotone" class="iconify text-indigo-400 absolute -top-12 -left-12 opacity-50 w-8 h-8 iconify--solar">
+                    <path fill="currentColor" d="M10.08 7.897C11.157 5.966 11.695 5 12.5 5s1.343.966 2.42 2.897l.278.5c.306.549.46.823.698 1.004s.535.248 1.13.383l.54.122c2.091.473 3.137.71 3.385 1.51c.249.8-.464 1.633-1.89 3.3l-.368.43c-.405.474-.607.711-.699 1.004c-.09.293-.06.609.001 1.24l.056.576c.216 2.224.323 3.336-.328 3.83s-1.63.044-3.587-.857l-.507-.234c-.556-.256-.834-.384-1.129-.384s-.573.128-1.13.384l-.506.234c-1.957.9-2.936 1.352-3.587.857c-.651-.494-.543-1.606-.328-3.83l.056-.575c.061-.632.092-.948 0-1.24c-.09-.294-.293-.53-.698-1.004l-.369-.432c-1.425-1.666-2.138-2.5-1.89-3.3c.25-.8 1.295-1.036 3.386-1.509l.54-.122c.595-.135.892-.202 1.13-.383c.239-.18.392-.455.698-1.004z" class=""></path>
+                    <path fill="currentColor" d="M4.868 2.5c.03-.105.217-.106.248 0c.14.482.4 1.194.793 1.585c.393.39 1.108.646 1.59.783c.107.03.107.217.002.248c-.482.14-1.195.4-1.586.793c-.39.393-.645 1.108-.782 1.59c-.03.107-.218.107-.249.002c-.14-.482-.4-1.195-.793-1.586c-.393-.39-1.107-.645-1.59-.782c-.106-.03-.107-.218-.001-.249c.482-.14 1.194-.4 1.585-.793c.39-.393.646-1.107.783-1.59" opacity=".5"></path>
+                    <path fill="currentColor" fill-rule="evenodd" d="M19 3.25a.75.75 0 0 1 .75.75v.25H20a.75.75 0 0 1 0 1.5h-.25V6a.75.75 0 0 1-1.5 0v-.25H18a.75.75 0 0 1 0-1.5h.25V4a.75.75 0 0 1 .75-.75" clip-rule="evenodd" opacity=".5"></path>
+                </svg>
+
+                <h1 class="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1] font-display">
+                    Where learning
+                    <br>
+                    <span class="text-gradient">hits the chain</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 max-w-md leading-relaxed">
+                    Layer 2 for credentials, funding, rewards, and the rest of what education actually runs on.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                   <button class="group hover:from-orange-400 hover:to-orange-500 flex transition-all shadow-orange-500/20 text-sm font-medium text-white bg-gradient-to-r from-orange-500 to-orange-600 pt-4 pr-8 pb-4 pl-8 shadow-lg gap-x-2 gap-y-2 items-center rounded-lg">
+                        Testnet Alpha
+                        
+                    </button> 
+                    <a href="mailto:access@collegenz.com"> <button class="group hover:bg-white/10 flex transition-all text-sm font-medium text-white border border-white/10 pt-4 pr-8 pb-4 pl-8 gap-x-2 gap-y-2 items-center rounded-lg backdrop-blur-sm">
+                        Talk to the team
+                    </button></a>
+                </div>
+
+                <p class="text-sm text-slate-500 font-mono">
+                    EVM execution, low fees, tuned for the small events most chains ignore.
+                </p>
+            </div>
+
+            <!-- Hero Visual -->
+            <div class="flex h-[500px] items-center justify-center">
+                <!-- Concentric Circles BG -->
+                <div class="flex relative top-0 right-0 bottom-0 left-0 items-center justify-center">
+                    <div class="animate-[spin_10s_linear_infinite] w-[400px] h-[400px] border-white/5 border rounded-full"></div>
+                    <div class="w-[500px] h-[500px] border-white/5 border rounded-full absolute"></div>
+                </div>
+
+                <!-- 3D Robot Image Placeholder -->
+                <main class="overflow-hidden flex flex-col h-[600px] lg:h-[800px] bg-[#0f0f11]/80 w-full max-w-6xl z-10 border-white/10 border rounded-2xl absolute shadow-2xl backdrop-blur-xl -translate-y-1 scale-50 skew-x-5 skew-y-5 -rotate-x-15 -rotate-y-15 transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)] hover:scale-[0.55] hover:skew-x-0 hover:skew-y-0 hover:rotate-x-0 hover:rotate-y-0 hover:-translate-y-8 hover:shadow-2xl hover:shadow-indigo-500/20 group cursor-pointer">
+
+                    <!-- Background Effects -->
+                    <div class="absolute inset-0 bg-black z-0"></div>
+                    <!-- Colorful Aura Wave -->
+                    <div class="-top-[50%] -right-[20%] aura-shape z-0 transform origin-center opacity-90 w-[120%] h-[200%] absolute rotate-12 scale-125">
+                    </div>
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-black via-black/80 to-transparent z-0"></div>
+
+                    <!-- Top Browser Bar -->
+                    <div class="flex z-20 bg-white/5 w-full h-16 border-white/5 border-b pt-4 pr-6 pb-4 pl-6 relative backdrop-blur-md items-center justify-between">
+                        <!-- Window Controls -->
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-rose-500 hover:bg-rose-600 transition-colors"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400 hover:bg-amber-500 transition-colors"></div>
+                            <div class="w-3 h-3 rounded-full bg-emerald-500 hover:bg-emerald-600 transition-colors"></div>
+                        </div>
+
+                        <!-- Address Bar -->
+                        <div class="flex-1 max-w-3xl mx-6">
+                            <div class="hover:bg-gray-900/70 transition-colors flex bg-gray-500/20 w-full h-9 border-white/10 border rounded-full px-3 gap-x-3 gap-y-3 items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" class="text-white/40">
+                                    <path fill="currentColor" fill-rule="evenodd" d="M14.659 14.46a7.7 7.7 0 0 1-2.924.582C6.983 15.042 3.5 11.956 3.5 8.15C3.5 4.344 6.983 1.257 11.735 1.257c4.752 0 8.235 3.087 8.235 6.893c0 1.696-.653 3.256-1.765 4.502a1 1 0 1 1-1.493-1.334A5.7 5.7 0 0 0 17.97 8.15c0-2.618-2.62-4.893-6.235-4.893c-3.616 0-6.235 2.275-6.235 4.893c0 2.618 2.619 4.893 6.235 4.893c.895 0 1.75-.141 2.527-.398a1 1 0 0 1 1.25.467c.22.46.046 1.01-.353 1.348M16.516 16.58c.866.884 1.54 2.298 1.968 4.29a1 1 0 1 1-1.958.42c-.347-1.616-.867-2.624-1.424-3.193a1 1 0 0 1 1.414-1.517" clip-rule="evenodd" opacity="0.5" class=""></path>
+                                    <circle cx="9.5" cy="8.5" r="2.5" fill="currentColor" opacity="1" class=""></circle>
+                                </svg>
+                                <span class="text-sm font-light text-white/60 tracking-wide">collegenz.com</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Placeholder -->
+                        <div class="w-10 flex justify-end">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24" class="text-white/30">
+                                <path fill="currentColor" d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 7 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-6.5q.625 0 1.063-.437T13.5 12t-.437-1.062T12 10.5t-1.062.438T10.5 12t.438 1.063T12 13.5M11 18h2v-2.15q0-.35-.162-.662t-.463-.513l-1.425-1.125q-.675-.525-1.062-1.287T9.5 10.65q0-1.05.725-1.775T12 8.15q.975 0 1.688.663T14.5 10.5h2q-.05-1.9-1.337-3.2T12 6q-2.05 0-3.275 1.35T7.625 10.65q0 1.15.538 2.15t1.537 1.725l1.05.825q.2.15.225.263t.025.237z" class=""></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col overflow-hidden window-shadow bg-[#0e0f14] w-full h-full max-w-6xl max-h-[700px] border-white/10 border rounded-xl mt-auto mr-auto mb-20 ml-auto">
+                        <!-- Traffic Lights & Title Bar -->
+                        <div class="traffic-lights flex h-10 shrink-0 bg-[#1c1d26] border-white/5 border-b items-center">
+                            <div class="flex gap-2 pr-4 pl-4 gap-x-2 gap-y-2">
+                                <div class="traffic-light close"></div>
+                                <div class="traffic-light minimize"></div>
+                                <div class="traffic-light maximize"></div>
+                            </div>
+                            <div class="flex-1 text-center pr-20">
+                                <span class="text-xs font-medium text-slate-400">CollegenZ Workbench</span>
+                            </div>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div class="z-10 flex-1 flex flex-col sm:px-20 pr-12 pb-24 pl-12 relative justify-center">
+
+                            <!-- Logo -->
+                            <div class="flex mb-10 gap-x-2 gap-y-2 items-center">
+                                <div class="flex text-2xl font-medium text-white/60 tracking-tight gap-x-1 gap-y-1 items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" class="text-white mr-1">
+                                        <circle cx="12" cy="12" r="9" fill="white" fill-opacity="0.2" class=""></circle>
+                                        <circle cx="12" cy="12" r="5" fill="white" class=""></circle>
+                                    </svg>
+                                    GenZ
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 items-center gap-12 w-full">
+                                <!-- Text Content -->
+                                <div class="flex flex-col select-none mix-blend-overlay opacity-90 relative z-20 flex-shrink-0">
+                                    <h1 class="text-4xl sm:text-5xl lg:text-6xl text-white font-semibold tracking-tighter leading-[0.85]">
+                                        The education-native
+                                    </h1>
+                                    <h1 class="text-4xl sm:text-5xl lg:text-6xl text-white font-semibold tracking-tighter leading-[0.85]">
+                                        L2
+                                    </h1>
+
+                                    <div class="mt-8 max-w-lg">
+                                        <p class="sm:text-base uppercase leading-relaxed text-sm font-light text-white/60 tracking-widest">
+                                            Layer 2 for credentials, funding, rewards, and the rest of what education actually runs on.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Added Image -->
+                                <div class="relative w-full max-w-md lg:max-w-lg aspect-square lg:aspect-[4/5] rounded-3xl group/image hidden sm:block">
+                                    <!-- Image Glow -->
+                                    <div class="absolute -inset-4 bg-gradient-to-tr from-purple-500/20 to-orange-500/20 rounded-[2rem] blur-2xl opacity-0 group-hover/image:opacity-100 transition-opacity duration-700">
+                                    </div>
+
+                                    <!-- Image Container -->
+                                    <div class="w-full h-full relative">
+                                        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/b8ba8f15-9598-4538-b90e-789dc8718618_1600w.png" class="transform hover:scale-105 transition-transform duration-700 ease-out w-full h-full object-cover" alt="Design Abstract">
+
+                                        <!-- Image Overlay Gradient -->
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Bottom Dock -->
+                    <div class="absolute bottom-0 left-0 right-0 h-28 glass-dock flex items-center justify-center gap-3 sm:gap-5 px-4 sm:px-8 z-30">
+
+                        <!-- Dock Item: Recorder -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl flex items-center justify-center shadow-lg shadow-white/5">
+                                <div class="w-5 h-5 bg-red-500 rounded-md"></div>
+                            </div>
+                            <div class="w-1 h-1 rounded-full bg-white/40"></div>
+                        </div>
+
+                        <!-- Dock Item: Arc/Browser -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#FFCD55] rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20 overflow-hidden relative">
+                                <div class="absolute -right-2 -bottom-2 w-10 h-10 bg-[#3B82F6] rounded-full"></div>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1.8em" height="1.8em" viewBox="0 0 24 24" class="relative z-10 text-white mix-blend-hard-light">
+                                    <path fill="currentColor" d="M12 2L2 22h20L12 2zm0 4l7 14H5l7-14z" class=""></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Dock Item: Sheets/Excel -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#34A853] rounded-2xl flex items-center justify-center shadow-lg shadow-green-500/20">
+                                <span class="text-white font-bold text-2xl font-serif">P</span>
+                            </div>
+                        </div>
+
+                        <!-- Dock Item: Linear -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#5E6AD2] rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" class="text-white">
+                                    <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3L2 12h3v8z" class=""></path>
+                                </svg>
+                            </div>
+                            <div class="w-1 h-1 rounded-full bg-white/40"></div>
+                        </div>
+
+                        <!-- Dock Item: Orange App -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-orange-400 to-rose-500 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" class="text-white">
+                                    <path fill="currentColor" d="M12 2a9 9 0 0 0-9 9v11h18V11a9 9 0 0 0-9-9m0 16a2 2 0 1 1 0-4a2 2 0 0 1 0 4" class=""></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Dock Item: Grid -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#6366f1] rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" viewBox="0 0 24 24" class="text-white">
+                                    <rect x="4" y="4" width="6" height="6" rx="1" fill="currentColor" class=""></rect>
+                                    <rect x="14" y="4" width="6" height="6" rx="1" fill="currentColor" class=""></rect>
+                                    <rect x="4" y="14" width="6" height="6" rx="1" fill="currentColor" class=""></rect>
+                                    <rect x="14" y="14" width="6" height="6" rx="1" fill="currentColor" class=""></rect>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Dock Item: Notion -->
+                        <div class="group/icon flex flex-col items-center gap-2 cursor-pointer transition-transform hover:-translate-y-2 duration-300">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-slate-100 rounded-2xl flex items-center justify-center shadow-lg shadow-white/5">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1.8em" height="1.8em" viewBox="0 0 24 24" class="w-[29px] h-[29px]" stroke-width="2" data-icon-replaced="true" style="color: rgb(0, 0, 0); width: 29px; height: 29px;">
+                                    <path fill="currentColor" d="M4.223 3.738c-.378.09-.548.336-.5.72l.462 8.65c.036.702.392 1.096.966 1.054l.117-.008l3.153 6.32c.28.56.666.696 1.042.366c.21-.184.26-.454.26-.454l.092-4.996l6.635 4.777c.504.364 1.036.196 1.15-.398l1.176-13.84c.068-.804-.41-1.12-1.074-1.032l-1.92.253l-.116 5.894l-5.748-5.32c-.546-.505-1.137-.41-1.575.255L6.65 9.06l-.083-4.832z" class=""></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Floating Stats Card -->
+                    <div class="glass-panel z-20 animate-bounce-slow w-48 pt-5 pr-5 pb-5 pl-5 absolute top-20 right-0">
+                        <div class="text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-2">
+                            Smart Contract
+                        </div>
+                        <div class="text-lg font-semibold leading-tight mb-1">
+                            Scholarship.sol
+                        </div>
+                        <div class="flex items-center gap-1 mb-3">
+                            <span class="iconify text-emerald-400 w-5 h-5" data-icon="lucide:shield-check"></span>
+                            <span class="text-2xl font-bold text-emerald-400">Verified</span>
+                        </div>
+                        <a href="mailto:access@collegenz.com" class="text-xs text-slate-300 flex items-center hover:text-white">
+                            View Code
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-3 h-3 ml-1"><path d="m9 18 6-6-6-6"></path></svg>
+                        </a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 2: Metrics Strip -->
+    <section class="w-full max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
+        
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
+            <!-- Item 1 -->
+            <div>
+                <div class="text-4xl md:text-5xl font-semibold text-white mb-2 tracking-tight font-display">2s</div>
+                <div class="text-xs text-slate-500 font-mono uppercase tracking-widest">Finality target</div>
+            </div>
+            <!-- Item 2 -->
+            <div>
+                <div class="text-4xl md:text-5xl font-semibold text-white mb-2 tracking-tight font-display">$0.001</div>
+                <div class="text-xs text-slate-500 font-mono uppercase tracking-widest">Typical Fee</div>
+            </div>
+            <!-- Item 3 -->
+            <div>
+                <div class="text-4xl md:text-5xl font-semibold text-white mb-2 tracking-tight font-display">8.4k</div>
+                <div class="text-xs text-slate-500 font-mono uppercase tracking-widest">Linked Wallets</div>
+            </div>
+            <!-- Item 4 -->
+            <div>
+                <div class="text-4xl md:text-5xl font-semibold text-white mb-2 tracking-tight font-display">142</div>
+                <div class="text-xs text-slate-500 font-mono uppercase tracking-widest">Live Contracts</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Education Workloads -->
+    <section class="w-full max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
+        <div class="mb-16 max-w-2xl">
+            <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white font-display mb-6">
+                Built around real education workloads
+            </h2>
+        </div>
+
+        <!-- BENTO GRID LAYOUT -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- 1. CREW CARD (Small Square) -> High frequency, tiny actions -->
+            <div class="bg-[#1F1F1F] rounded-sm p-6 flex flex-col justify-between h-64 border border-white/5 group hover:border-yellow-400/30 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="iconify text-yellow-400 w-8 h-8" data-icon="lucide:zap"></span>
+                    <span class="font-display text-white/10 text-2xl font-bold">01</span>
+                </div>
+                <div class="">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">High frequency, tiny actions</h3>
+                    <p class="text-[10px] text-neutral-400 font-mono">Log attendance, quizzes, checkpoints, and nudges without sweating gas.</p>
+                </div>
+            </div>
+
+            <!-- 2. ARTICLES/R&D (Wide) -> Money flows with rules -->
+            <div class="lg:col-span-2 bg-[#1F1F1F] rounded-sm p-6 flex flex-col justify-between h-64 border border-white/5 group hover:border-yellow-400/30 transition-all duration-300 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-400/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="flex justify-between items-start relative z-10">
+                    <span class="iconify text-yellow-400 w-8 h-8" data-icon="lucide:arrow-right-left"></span>
+                    <span class="font-display text-white/10 text-2xl font-bold">02</span>
+                </div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="max-w-xs">
+                        <h3 class="text-xl font-display font-medium text-white mb-2">Money flows with rules</h3>
+                        <p class="text-xs text-neutral-400 leading-relaxed">Move scholarships, grants, and rewards with conditions baked into contracts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. HEADER TEXT (Text Block) -> Records that follow people -->
+            <div class="bg-[#1F1F1F] rounded-sm p-6 flex flex-col justify-between h-64 border border-white/5 group hover:border-yellow-400/30 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="iconify text-yellow-400 w-8 h-8" data-icon="lucide:user-check"></span>
+                    <span class="font-display text-white/10 text-2xl font-bold">03</span>
+                </div>
+                <div class="">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Records that follow people</h3>
+                    <p class="text-[10px] text-neutral-400 font-mono">Put proofs of learning and contribution in wallets instead of siloed databases.</p>
+                </div>
+            </div>
+
+            <!-- 4. WEEKLY UPDATES (Large Square) -> Room for everything else -->
+            <div class="md:col-span-2 md:row-span-2 bg-gradient-to-br from-[#1F1F1F] to-neutral-900 rounded-sm p-8 flex flex-col justify-between min-h-[300px] border border-white/5 group hover:border-yellow-400/30 transition-all duration-300 relative overflow-hidden">
+                 <!-- Decorative Grid -->
+                 <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+                 
+                 <div class="relative z-10">
+                     <div class="w-16 h-16 bg-neutral-800 rounded-2xl flex items-center justify-center border border-white/5 mb-6 shadow-2xl shadow-black/50 group-hover:scale-110 transition-transform duration-500">
+                         <span class="iconify text-yellow-400 w-8 h-8" data-icon="lucide:layers"></span>
+                     </div>
+                     <span class="font-display text-white/10 text-4xl font-bold absolute top-0 right-0">04</span>
+                 </div>
+
+                 <div class="relative z-10">
+                     <h3 class="text-2xl font-display font-medium text-white mb-2">Room for everything else</h3>
+                     <p class="text-sm text-neutral-400 leading-relaxed max-w-sm">Run DeFi, NFTs, tooling, and games beside education flows on the same base.</p>
+                 </div>
+            </div>
+
+            <!-- 5. FEES (Small Square) -->
+            <div class="bg-[#1F1F1F] rounded-sm p-6 flex flex-col justify-between h-64 border border-white/5 group hover:border-yellow-400/30 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="iconify text-yellow-400 w-8 h-8" data-icon="lucide:ticket"></span>
+                    <span class="font-display text-white/10 text-2xl font-bold">05</span>
+                </div>
+                <div class="">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Micro-transaction Fees</h3>
+                    <p class="text-[10px] text-neutral-400 font-mono">Designed so logging a single quiz or check-in feels fine at scale.</p>
+                </div>
+            </div>
+
+            <!-- 6. TOOLING (Small Square) -->
+            <div class="bg-[#1F1F1F] rounded-sm p-6 flex flex-col justify-between h-64 border border-white/5 group hover:border-yellow-400/30 transition-all duration-300">
+                <div class="flex justify-between items-start">
+                    <span class="iconify text-yellow-400 w-8 h-8" data-icon="lucide:wrench"></span>
+                    <span class="font-display text-white/10 text-2xl font-bold">06</span>
+                </div>
+                <div class="">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Standard Tooling</h3>
+                    <p class="text-[10px] text-neutral-400 font-mono">Works with mainstream wallets, libraries, and infra providers.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 4: Audience Section -->
+    <section class="border-b border-white/5 bg-black relative z-10">
+        <div class="py-12 px-6 max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white font-display mb-6">
+                Who this chain backs
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/5 border-b border-white/5">
+            <!-- Item 1: Builders -->
+            <div class="group relative aspect-[4/5] md:aspect-auto md:h-[300px] overflow-hidden">
+                <div class="bg-center transition-transform duration-700 group-hover:scale-105 group-hover:opacity-40 opacity-60 bg-cover absolute top-0 right-0 bottom-0 left-0" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop')"></div>
+                <div class="bg-gradient-to-t from-black via-transparent to-transparent absolute top-0 right-0 bottom-0 left-0"></div>
+
+                <div class="absolute top-6 left-6 z-20">
+                    <span class="text-xs font-mono text-emerald-400 border border-emerald-400/20 px-2 py-1 bg-black/50 backdrop-blur-sm">
+                        01
+                    </span>
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                        For Developers
+                    </p>
+                    <h3 class="text-2xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-emerald-400 transition-colors">
+                        Builders
+                    </h3>
+                    <div class="text-sm text-slate-300 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                        <p>• Ship EVM contracts that talk to education data and payments.</p>
+                        <p>• Start from reference patterns instead of inventing scholarship logic from scratch.</p>
+                        <p>• Point your usual tooling at a network shaped for this problem space.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Institutions -->
+            <div class="group relative aspect-[4/5] md:aspect-auto md:h-[300px] overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-60 group-hover:opacity-40" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2670&auto=format&fit=crop');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+
+                <div class="absolute top-6 left-6 z-20">
+                    <span class="text-xs font-mono text-emerald-400 border border-emerald-400/20 px-2 py-1 bg-black/50 backdrop-blur-sm">
+                        02
+                    </span>
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                        For Organizations
+                    </p>
+                    <h3 class="text-2xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-emerald-400 transition-colors">
+                        Institutions and products
+                    </h3>
+                    <div class="text-sm text-slate-300 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                        <p>• Tie your admissions, finance, and engagement flows to on-chain guarantees.</p>
+                        <p>• Use partners to hide wallet and key management from staff and students.</p>
+                        <p>• Turn repeated manual work into simple contract calls.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Learners -->
+            <div class="group relative aspect-[4/5] md:aspect-auto md:h-[300px] overflow-hidden">
+                <div class="bg-center transition-transform duration-700 group-hover:scale-105 group-hover:opacity-40 opacity-60 bg-cover absolute top-0 right-0 bottom-0 left-0" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2670&auto=format&fit=crop')"></div>
+                <div class="bg-gradient-to-t from-black via-transparent to-transparent absolute top-0 right-0 bottom-0 left-0"></div>
+
+                <div class="absolute top-6 left-6 z-20">
+                    <span class="text-xs font-mono text-emerald-400 border border-emerald-400/20 px-2 py-1 bg-black/50 backdrop-blur-sm">
+                        03
+                    </span>
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                        For Individuals
+                    </p>
+                    <h3 class="text-2xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-emerald-400 transition-colors">
+                        Learners and communities
+                    </h3>
+                    <div class="text-sm text-slate-300 space-y-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                        <p>• Carry a single record of what you have done across apps that integrate.</p>
+                        <p>• Receive funding and rewards that survive platform churn.</p>
+                        <p>• Join communities that use on-chain proof instead of screenshots.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--demo-->
+    <header class="lg:px-10 overflow-hidden text-white bg-[#0f1115] pt-12 pr-6 pb-24 pl-6 relative">
+  <div class="max-w-[1400px] mr-auto ml-auto">
+    <!-- Top Hero Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-24 lg:gap-20 mb-20 gap-x-12 gap-y-12 items-center">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-6 flex flex-col gap-8 z-10">
+        <div class="">
+          <h1 class="lg:text-[5.5rem] leading-[1] text-6xl text-white mb-6 font-medium tracking-tight">
+            Credentials. 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Funding. Rewards.</span>
+          </h1>
+          <p class="text-slate-400 text-lg font-light leading-relaxed max-w-lg">
+            Everything optional. Take one rail, mix all three, or plug in only generic contracts.
+          </p>
+        </div>
+
+        <!-- CTA Area -->
+        <div class="flex flex-wrap items-center gap-6 mt-2">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+            <div class="flex flex-col gap-2 border-l-2 border-orange-500/30 pl-4">
+              <h3 class="text-white font-semibold">Proof rail</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Certificates, transcripts, skills, and event proofs as reusable contract patterns.</p>
+            </div>
+            <div class="flex flex-col gap-2 border-l-2 border-orange-500/30 pl-4">
+              <h3 class="text-white font-semibold">Money rail</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Scholarships, grants, micro-grants, and pooled funding with clear release rules.</p>
+            </div>
+            <div class="flex flex-col gap-2 border-l-2 border-orange-500/30 pl-4">
+              <h3 class="text-white font-semibold">Engagement rail</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Attendance, quests, streaks, and milestones wired to automatic incentives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="lg:col-span-6 relative">
+        <!-- Image Container -->
+        <div class="relative overflow-hidden border border-white/10 bg-[#1e1b4b] aspect-[4/3] group shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-tr from-orange-500/20 to-transparent opacity-60 mix-blend-overlay z-10"></div>
+          
+          <div class="absolute top-6 right-6 z-20 bg-black/40 backdrop-blur-md border border-white/10 px-4 py-3 shadow-lg max-w-[180px]">
+            <div class="text-[10px] font-bold text-orange-400 uppercase tracking-wider mb-1">Alumni Success</div>
+            <div class="text-sm font-semibold text-white leading-tight">94% Hiring Rate within 3 months</div>
+          </div>
+
+          <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/ec591e68-d8a6-47b5-97ae-06e46843a89a_1600w.png" alt="Students collaborating" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" style="">
+        </div>
+
+        <!-- Stats Row -->
+        <div class="flex flex-col mt-8 px-4 border-t border-white/5 pt-6">
+          
+      </div>
+    </div>
+
+    </div>
+
+    <!-- Scrolling Marquee Cards -->
+    <div class="w-full relative">
+      <!-- Alpha Mask -->
+      <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-[#0f1115] via-transparent to-[#0f1115]">
+      </div>
+
+      <div class="flex overflow-hidden w-full">
+        <div class="flex gap-6 animate-marquee w-max pt-4 pb-4 gap-x-6 gap-y-6">
+          <!-- Card 1: High frequency -->
+          <div class="w-[350px] bg-white/5 backdrop-blur-sm p-8 flex flex-col h-full border border-white/10 hover:border-white/30 transition-colors group relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-12 h-12 bg-white/10 flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap w-6 h-6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 class="text-2xl text-white mb-3 font-medium tracking-tight relative z-10">High frequency, tiny actions</h3>
+            <p class="text-slate-400 text-sm leading-relaxed relative z-10">
+              Log attendance, quizzes, checkpoints, and nudges without sweating gas.
+            </p>
+          </div>
+
+          <!-- Card 2: Money flows -->
+          <div class="w-[350px] bg-white/5 backdrop-blur-sm p-8 flex flex-col h-full border border-white/10 hover:border-white/30 transition-colors group relative overflow-hidden">
+             <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-12 h-12 bg-white/10 flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" class="lucide lucide-coins w-6 h-6"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg>
+            </div>
+            <h3 class="text-2xl text-white mb-3 font-medium tracking-tight relative z-10">Money flows with rules</h3>
+            <p class="text-slate-400 text-sm leading-relaxed relative z-10">
+              Move scholarships, grants, and rewards with conditions baked into contracts.
+            </p>
+          </div>
+
+          <!-- Card 3: Records -->
+          <div class="w-[350px] bg-white/5 backdrop-blur-sm p-8 flex flex-col h-full border border-white/10 hover:border-white/30 transition-colors group relative overflow-hidden">
+             <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-12 h-12 bg-white/10 flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-check" class="lucide lucide-file-check w-6 h-6"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            </div>
+            <h3 class="text-2xl text-white mb-3 font-medium tracking-tight relative z-10">Records that follow people</h3>
+            <p class="text-slate-400 text-sm leading-relaxed relative z-10">
+              Put proofs of learning and contribution in wallets instead of siloed databases.
+            </p>
+          </div>
+
+          <!-- Card 4: Everything else -->
+          <div class="w-[350px] bg-white/5 backdrop-blur-sm p-8 flex flex-col h-full border border-white/10 hover:border-white/30 transition-colors group relative overflow-hidden">
+             <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-12 h-12 bg-white/10 flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" class="lucide lucide-layers w-6 h-6"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3 class="text-2xl text-white mb-3 font-medium tracking-tight relative z-10">Room for everything else</h3>
+            <p class="text-slate-400 text-sm leading-relaxed relative z-10">
+              Run DeFi, NFTs, tooling, and games beside education flows on the same base.
+            </p>
+          </div>
+
+           <!-- Card 1 Duplicate -->
+           <div class="w-[350px] bg-white/5 backdrop-blur-sm p-8 flex flex-col h-full border border-white/10 hover:border-white/30 transition-colors group relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-12 h-12 bg-white/10 flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" class="lucide lucide-zap w-6 h-6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 class="text-2xl text-white mb-3 font-medium tracking-tight relative z-10">High frequency, tiny actions</h3>
+            <p class="text-slate-400 text-sm leading-relaxed relative z-10">
+              Log attendance, quizzes, checkpoints, and nudges without sweating gas.
+            </p>
+          </div>
+
+          <!-- Card 2 Duplicate -->
+          <div class="w-[350px] bg-white/5 backdrop-blur-sm p-8 flex flex-col h-full border border-white/10 hover:border-white/30 transition-colors group relative overflow-hidden">
+             <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="w-12 h-12 bg-white/10 flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform relative z-10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="coins" class="lucide lucide-coins w-6 h-6"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg>
+            </div>
+            <h3 class="text-2xl text-white mb-3 font-medium tracking-tight relative z-10">Money flows with rules</h3>
+            <p class="text-slate-400 text-sm leading-relaxed relative z-10">
+              Move scholarships, grants, and rewards with conditions baked into contracts.
+            </p>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+    
+
+    <!-- Section 6: Protocol Feel -->
+    <section class="py-24 bg-[#080808]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl text-white font-medium mb-4">Protocol feel without a textbook</h2>
+                <p class="text-neutral-500">Feels like mainnet, priced for classrooms</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Card 1: Execution -->
+                <div class="group relative bg-[#050505] border border-white/5 p-6 rounded hover:border-cyan-500/30 transition-colors">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    <div class="text-xs text-neutral-600 mono-font mb-2">EXECUTION</div>
+                    <div class="text-white font-bold mb-1">EVM Semantics</div>
+                    <div class="text-xs text-neutral-400">Standard transactions, familiar mental model.</div>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="iconify text-cyan-500 w-5 h-5" data-icon="lucide:zap"></span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Fees -->
+                <div class="group relative bg-[#050505] border border-white/5 p-6 rounded hover:border-cyan-500/30 transition-colors">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 delay-75"></div>
+                    <div class="text-xs text-neutral-600 mono-font mb-2">FEES</div>
+                    <div class="text-white font-bold mb-1">Micro-Scale</div>
+                    <div class="text-xs text-neutral-400">Logging a single quiz or check-in feels fine at scale.</div>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="iconify text-cyan-500 w-5 h-5" data-icon="lucide:coins"></span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Tooling -->
+                <div class="group relative bg-[#050505] border border-white/5 p-6 rounded hover:border-cyan-500/30 transition-colors">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 delay-150"></div>
+                    <div class="text-xs text-neutral-600 mono-font mb-2">TOOLING</div>
+                    <div class="text-white font-bold mb-1">Mainstream</div>
+                    <div class="text-xs text-neutral-400">Works with mainstream wallets, libraries, and infra.</div>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="iconify text-cyan-500 w-5 h-5" data-icon="lucide:wrench"></span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Settlement -->
+                <div class="group relative bg-[#050505] border border-white/5 p-6 rounded hover:border-cyan-500/30 transition-colors">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 delay-200"></div>
+                    <div class="text-xs text-neutral-600 mono-font mb-2">SETTLEMENT</div>
+                    <div class="text-white font-bold mb-1">Anchored</div>
+                    <div class="text-xs text-neutral-400">Technical spec and litepaper explain data anchoring.</div>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="iconify text-cyan-500 w-5 h-5" data-icon="lucide:file-text"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Projects Section (Horizontal Scroll) -->
+    
+
+    <!-- Section 8: Playground Section -->
+    <section class="z-10 max-w-7xl mr-auto ml-auto pt-24 pr-6 pb-24 pl-6 relative">
+        <div class="mb-16">
+            <h2 class="text-3xl md:text-5xl font-semibold tracking-tight text-white font-display mb-6">
+                Pick a project and ship it
+            </h2>
+            <p class="text-lg text-slate-400 max-w-2xl">
+                Concepts that belong on CollegenZ. Grab one, build it with us, or bring your own.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1: StudyQuest - Orange -->
+            <div class="md:p-8 flex flex-col overflow-hidden group bg-gradient-to-b from-orange-500 to-orange-600 h-96 pt-6 pr-6 pb-6 pl-6 relative">
+                <div class="z-10 flex-1 flex flex-col relative justify-end">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="solar:chart-square-bold-duotone" class="iconify text-white/90 w-16 h-16 mb-6 iconify--solar">
+                        <path fill="currentColor" d="M12 22c-4.714 0-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22" opacity=".5"></path>
+                        <path fill="currentColor" d="M12 5.25a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-1.5 0V6a.75.75 0 0 1 .75-.75m-5 3a.75.75 0 0 1 .75.75v9a.75.75 0 0 1-1.5 0V9A.75.75 0 0 1 7 8.25m10 4a.75.75 0 0 1 .75.75v5a.75.75 0 0 1-1.5 0v-5a.75.75 0 0 1 .75-.75"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold leading-tight mb-4">
+                        StudyQuest
+                    </h3>
+                    <p class="text-orange-100 text-sm leading-relaxed mb-6">
+                        Weekly learning quests with on-chain completion and clear reward logic.
+                    </p>
+                </div>
+                <!-- Background Pattern -->
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="solar:graph-up-bold" class="iconify absolute -top-10 -right-10 w-48 h-48 text-white/10 rotate-12 iconify--solar">
+                    <path fill="currentColor" fill-rule="evenodd" d="M3.464 3.464C2 4.93 2 7.286 2 12s0 7.071 1.464 8.535C4.93 22 7.286 22 12 22s7.071 0 8.535-1.465C22 19.072 22 16.714 22 12s0-7.071-1.465-8.536C19.072 2 16.714 2 12 2S4.929 2 3.464 3.464M13.75 10c0 .414.336.75.75.75h.69l-2.013 2.013a.25.25 0 0 1-.354 0l-1.586-1.586a1.75 1.75 0 0 0-2.474 0L6.47 13.47a.75.75 0 1 0 1.06 1.06l2.293-2.293a.25.25 0 0 1 .354 0l1.586 1.586a1.75 1.75 0 0 0 2.474 0l2.013-2.012v.689a.75.75 0 0 0 1.5 0V10a.75.75 0 0 0-.75-.75h-2.5a.75.75 0 0 0-.75.75" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+
+            <!-- Card 2: Office Hours Ledger - Blue -->
+            <div class="md:p-8 flex flex-col overflow-hidden bg-gradient-to-b from-indigo-600 to-indigo-800 h-96 border-indigo-500/30 border pt-6 pr-6 pb-6 pl-6 relative">
+                <div class="relative z-10 flex-1 flex flex-col justify-end">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="solar:history-bold-duotone" class="iconify text-indigo-300 w-16 h-16 mb-6 iconify--solar">
+                        <path fill="currentColor" fill-rule="evenodd" d="M5.079 5.069c3.795-3.79 9.965-3.75 13.783.069c3.82 3.82 3.86 9.993.064 13.788s-9.968 3.756-13.788-.064a9.81 9.81 0 0 1-2.798-8.28a.75.75 0 1 1 1.487.203a8.31 8.31 0 0 0 2.371 7.017c3.245 3.244 8.468 3.263 11.668.064c3.199-3.2 3.18-8.423-.064-11.668c-3.243-3.242-8.463-3.263-11.663-.068l.748.003a.75.75 0 1 1-.007 1.5l-2.546-.012a.75.75 0 0 1-.746-.747L3.575 4.33a.75.75 0 1 1 1.5-.008z" clip-rule="evenodd"></path>
+                        <path fill="currentColor" d="M12 7.25a.75.75 0 0 1 .75.75v3.69l2.28 2.28a.75.75 0 1 1-1.06 1.06l-2.427-2.426a1 1 0 0 1-.293-.708V8a.75.75 0 0 1 .75-.75" opacity=".5"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold leading-tight mb-4">
+                        Office Hours Ledger
+                    </h3>
+                    <p class="text-indigo-200 text-sm leading-relaxed mb-6">
+                        Mentoring and office hour attendance that other apps can treat as a signal.
+                    </p>
+                </div>
+                <!-- Progress Bar style -->
+                <div class="absolute bottom-0 left-0 h-1 bg-orange-500 w-1/3"></div>
+            </div>
+
+            <!-- Card 3: Event Proofs - Purple -->
+            <div class="md:p-8 flex flex-col overflow-hidden bg-gradient-to-b from-purple-600 to-purple-800 h-96 border-purple-500/30 border pt-6 pr-6 pb-6 pl-6 relative">
+                <div class="relative z-10 flex-1 flex flex-col justify-end">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" class="iconify text-purple-300 w-16 h-16 mb-6">
+                        <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold leading-tight mb-4">
+                        Event Proofs
+                    </h3>
+                    <p class="text-purple-200 text-sm leading-relaxed mb-6">
+                        Workshops and meetups with participation receipts that unlock future benefits.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 4: Research Bounties - Emerald -->
+            <div class="md:p-8 flex flex-col overflow-hidden bg-gradient-to-b from-emerald-600 to-emerald-800 h-96 border-emerald-500/30 border pt-6 pr-6 pb-6 pl-6 relative">
+                <div class="relative z-10 flex-1 flex flex-col justify-end">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" class="iconify text-emerald-300 w-16 h-16 mb-6">
+                        <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold leading-tight mb-4">
+                        Research Bounties
+                    </h3>
+                    <p class="text-emerald-200 text-sm leading-relaxed mb-6">
+                        Tasks with locked rewards and rule based payouts once reviewers sign off.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 5: Skill Seasons - Pink -->
+            <div class="md:p-8 flex flex-col overflow-hidden bg-gradient-to-b from-pink-600 to-pink-800 h-96 border-pink-500/30 border pt-6 pr-6 pb-6 pl-6 relative">
+                <div class="relative z-10 flex-1 flex flex-col justify-end">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="solar:medal-ribbon-star-bold-duotone" class="iconify text-pink-300 w-16 h-16 mb-6 iconify--solar">
+                        <path fill="currentColor" fill-rule="evenodd" d="M12 16a7 7 0 1 0 0-14a7 7 0 0 0 0 14m0-10c-.284 0-.474.34-.854 1.023l-.098.176c-.108.194-.162.29-.246.354c-.085.064-.19.088-.4.135l-.19.044c-.738.167-1.107.25-1.195.532s.164.577.667 1.165l.13.152c.143.167.215.25.247.354s.021.215 0 .438l-.02.203c-.076.785-.114 1.178.115 1.352c.23.174.576.015 1.267-.303l.178-.082c.197-.09.295-.135.399-.135s.202.045.399.135l.178.082c.691.319 1.037.477 1.267.303s.191-.567.115-1.352l-.02-.203c-.021-.223-.032-.334 0-.438s.104-.187.247-.354l.13-.152c.503-.588.755-.882.667-1.165c-.088-.282-.457-.365-1.195-.532l-.19-.044c-.21-.047-.315-.07-.4-.135c-.084-.064-.138-.16-.246-.354l-.098-.176C12.474 6.34 12.284 6 12 6" clip-rule="evenodd"></path>
+                        <path fill="currentColor" d="M6.714 17.323L7.351 15L8 13h8l.649 2l.637 2.323c.628 2.292.942 3.438.523 4.065c-.147.22-.344.396-.573.513c-.652.332-1.66-.193-3.675-1.243c-.67-.35-1.006-.524-1.362-.562a2 2 0 0 0-.398 0c-.356.038-.691.213-1.362.562c-2.015 1.05-3.023 1.575-3.675 1.243a1.5 1.5 0 0 1-.573-.513c-.42-.627-.105-1.773.523-4.065" opacity=".5"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold leading-tight mb-4">
+                        Skill Seasons
+                    </h3>
+                    <p class="text-pink-200 text-sm leading-relaxed mb-6">
+                        Cross-app challenge seasons where rankings and wins sit permanently on chain.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 6: Micro Grant Pools - Cyan -->
+            <div class="bg-slate-900 p-6 md:p-8 flex flex-col h-96 relative overflow-hidden border border-slate-700/50">
+                <div class="relative z-10 flex-1 flex flex-col justify-end">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" class="iconify text-cyan-400 w-16 h-16 mb-6">
+                        <path fill="currentColor" d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path>
+                    </svg>
+                    <h3 class="text-2xl font-bold leading-tight mb-4">
+                        Micro Grant Pools
+                    </h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Recurring student initiative funds with transparent rules for who gets backed.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Text -->
+        <div class="mt-12 text-center">
+            <p class="text-sm text-slate-500 font-mono">
+                Early teams get design help from the core group instead of docs alone.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 9: Build Section -->
+    <section class="w-full border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+            <!-- Left: Big CTA -->
+            <div class="p-12 lg:p-20 border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col justify-center min-h-[400px]">
+                <h2 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-white leading-[0.9] mb-8">
+                    THE CHAIN IS
+                    <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-pink-600" style="-webkit-text-stroke: 1px rgba(255,255,255,0.1);">AHEAD OF DOCS.</span>
+                </h2>
+                <a href="mailto:access@collegenz.com" class="group inline-flex items-center gap-4 text-white hover:text-orange-500 transition-colors w-max">
+                    <span class="text-xs font-bold uppercase tracking-widest border-b border-white group-hover:border-orange-500 pb-1">
+                        Request Access
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:translate-x-1 transition-transform">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Right: Info & Contact -->
+            <div class="p-12 lg:p-20 flex flex-col justify-center bg-white/[0.02]">
+                
+                <div class="space-y-12">
+                    <div>
+                        <p class="text-xs font-bold text-orange-500 uppercase tracking-widest mb-4">
+                            Today
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-400 leading-relaxed">
+                            <li class="flex gap-3">
+                                <span class="text-orange-500 mt-1">•</span>
+                                <span>Testnet RPC and network parameters shared with approved teams.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-orange-500 mt-1">•</span>
+                                <span>Sample contracts for credentials and funding flows.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-orange-500 mt-1">•</span>
+                                <span>Direct support channel with core engineers.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-orange-500 mt-1">•</span>
+                                <span>Help wiring wallets and basic infra on top.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
+                            Coming up
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-400 leading-relaxed">
+                            <li class="flex gap-3">
+                                <span class="text-slate-600 mt-1">•</span>
+                                <span>Public docs with step-by-step flows for first deployments.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-slate-600 mt-1">•</span>
+                                <span>SDKs for common reads and writes around education data.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-slate-600 mt-1">•</span>
+                                <span>Explorer, faucet, and status page open to everyone.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-slate-600 mt-1">•</span>
+                                <span>Clear guidance on reference patterns for typical use cases.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Existing Animation Observer
+        (function () {
+            const style = document.createElement("style");
+            style.textContent = `
+            .animate-on-scroll { animation-play-state: paused !important; }
+            .animate-on-scroll.animate { animation-play-state: running !important; }
+            `;
+            document.head.appendChild(style);
+
+            const once = true;
+
+            if (!window.__inViewIO) {
+            window.__inViewIO = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("animate");
+                    if (once) window.__inViewIO.unobserve(entry.target);
+                }
+                });
+            }, { threshold: 0.2 });
+            }
+
+            window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+            document.querySelectorAll(selector).forEach((el) => {
+                window.__inViewIO.observe(el);
+            });
+            };
+
+            document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+        })();
+
+        // Navigation Logic
+        const sections = document.querySelectorAll('#main-scroll > section');
+        const dots = document.querySelectorAll('.nav-dot');
+        const scroller = document.getElementById('main-scroll');
+        let currentSectionIndex = 0;
+
+        // Update Active Dot based on scroll
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = parseInt(entry.target.getAttribute('data-index'));
+                    currentSectionIndex = index;
+                    
+                    // Update dots
+                    dots.forEach(d => {
+                        d.classList.remove('bg-white', 'scale-125');
+                        d.classList.add('bg-white/20');
+                    });
+                    
+                    // Highlight current dot
+                    if(dots[index]) {
+                        dots[index].classList.remove('bg-white/20');
+                        dots[index].classList.add('bg-white', 'scale-125');
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(section => navObserver.observe(section));
+
+        // Arrow Navigation
+        window.navigateSlide = function(direction) {
+            let nextIndex = currentSectionIndex + direction;
+            
+            // Clamp
+            if (nextIndex < 0) nextIndex = 0;
+            if (nextIndex >= sections.length) nextIndex = sections.length - 1;
+            
+            // Scroll
+            const target = sections[nextIndex];
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
